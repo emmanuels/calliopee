@@ -107,3 +107,17 @@ footer a:hover{color:var(--accent)}
 .page p,.page li{color:var(--doux)}
 .page strong{color:var(--texte)}
 .page .maj{color:var(--faible);font-size:.9rem;margin:0 0 24px}
+
+/* parcours de l'histoire */
+.parcours{display:grid;gap:14px;margin:0 0 22px;position:relative}
+.etape{display:grid;grid-template-columns:36px 1fr;gap:16px;background:var(--bouton);border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:20px 22px}
+.etape h3{margin:0 0 4px;font-size:1.15rem}
+.etape p{margin:0 0 12px;color:var(--doux)}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--rail);border-radius:999px;padding:6px 14px;font-size:.92rem;color:var(--texte);background:var(--fond)}
+.arcs{margin-bottom:22px}
+.detail{color:var(--doux);max-width:70ch;margin:22px 0 0}
+.mini{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.carte-boss{border-color:var(--accent)}
+.regles{margin-top:22px}
+@media(max-width:560px){.etape{grid-template-columns:1fr;gap:8px}}
