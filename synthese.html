@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calliopée – L'essentiel : des histoires audio où les enfants décident</title>
+<meta name="description" content="Calliopée, l'app iPhone d'histoires audio interactives pour les 5-12 ans : on écoute, on décide à la voix, on relève des défis. Laissez votre e-mail pour être prévenu de la sortie.">
+<meta name="theme-color" content="#0F1216">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calliopée – Des histoires où les enfants décident">
+<meta property="og:description" content="L'app iPhone d'histoires audio interactives pour les 5-12 ans. Laissez votre e-mail pour être prévenu de la sortie.">
+<meta property="og:image" content="assets/dragon.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="synthese">
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="./"><img src="assets/favicon.png" alt="" width="32" height="32">Calliopée</a>
+    <nav><a href="./">Voir le site complet</a></nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pastille">Application iPhone · bientôt sur l'App Store</span>
+      <h1>L'histoire se vit <em>à la voix</em>.</h1>
+      <p class="lead">Calliopée, ce sont des histoires audio pour les 5-12 ans, où les enfants écoutent… et décident. Un mot, et l'histoire part d'un côté ou de l'autre.</p>
+      <div class="actions"><a class="btn" href="#prevenir">Être prévenu de la sortie</a></div>
+      <p class="note">Pour la voiture et les moments sans écran · sans compte, sans publicité</p>
+    </div>
+    <img class="affiche" src="assets/dragon.jpg" width="760" height="1140" alt="Affiche de l'histoire « Les ailes endormies »">
+  </div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Le principe</h2>
+    <div class="grille3">
+      <div class="carte"><span class="num">1</span><h3>On écoute</h3><p>Une vraie histoire, avec une voix différente pour chaque personnage.</p></div>
+      <div class="carte"><span class="num">2</span><h3>On décide à la voix</h3><p>À chaque grand moment, les enfants se mettent d'accord et disent leur choix.</p></div>
+      <div class="carte"><span class="num">3</span><h3>On relève des défis</h3><p>Quiz, mots nouveaux, objets à gagner : on apprend sans en avoir l'air.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>La première histoire</h2>
+    <article class="histoire">
+      <img src="assets/dragon.jpg" width="760" height="1140" loading="lazy" alt="Affiche : Les ailes endormies">
+      <div>
+        <span class="etiquette">Offerte jusqu'à Noël 2026</span>
+        <h3>Les ailes endormies</h3>
+        <p>Braise, un dragon, veut seulement dormir. Mais les princes défilent, et Léopold n'est que le treizième. Quant au suivant, il est un peu trop parfait pour être honnête… Qui suivre ? Que faire ? À vous de décider.</p>
+        <ul>
+          <li>Jusqu'à 45 minutes, plusieurs chemins</li>
+          <li>5 fins différentes, dont une secrète</li>
+          <li>Des quiz à trois niveaux : petits, grands, mélangés</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="appel" id="prevenir">
+  <div class="wrap">
+    <img src="assets/icone-512.png" alt="Icône de l'application Calliopée" width="112" height="112" style="margin:0 auto 22px;border-radius:26px">
+    <h2>La version 1 arrive bientôt sur iPhone</h2>
+    <p>Laissez votre adresse e-mail : un seul message, le jour de la sortie.</p>
+    <form class="prevenir" id="form-prevenir" action="#" novalidate>
+      <label class="sr" for="email">Votre adresse e-mail</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr" required>
+      <button class="btn" type="submit">Être prévenu</button>
+    </form>
+    <p class="mini-note" id="retour" role="status" aria-live="polite">Pour 5-12 ans · iPhone uniquement pour le moment · votre adresse ne sert qu'à vous prévenir.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Calliopée · Des histoires pour apprendre</div>
+    <div><a href="./">Site complet</a><a href="assistance.html">Assistance</a><a href="confidentialite.html">Confidentialité</a></div>
+  </div>
+</footer>
+
+<script>
+// Ouvre le message de l'app Mail avec l'adresse saisie. Pour une collecte automatique,
+// remplacer par un envoi vers un service de formulaires (voir l'attribut ENDPOINT).
+(function () {
+  var ENDPOINT = ""; // ex. "https://formspree.io/f/xxxx" : si renseigné, l'adresse y est envoyée directement.
+  var DEST = "emmanuel.soler@gmail.com";
+  var form = document.getElementById("form-prevenir"), retour = document.getElementById("retour");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { retour.textContent = "Cette adresse e-mail ne semble pas valide."; form.email.focus(); return; }
+    if (ENDPOINT) {
+      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ email: email }) })
+        .then(function (r) { retour.textContent = r.ok ? "Merci ! Vous serez prévenu(e) le jour de la sortie." : "Une erreur est survenue, réessayez plus tard."; if (r.ok) form.reset(); })
+        .catch(function () { retour.textContent = "Une erreur est survenue, réessayez plus tard."; });
+      return;
+    }
+    var sujet = encodeURIComponent("Calliopée – prévenez-moi de la sortie");
+    var corps = encodeURIComponent("Bonjour, prévenez-moi de la sortie de Calliopée à cette adresse : " + email);
+    retour.textContent = "Votre application Mail s'ouvre : il suffit d'envoyer le message.";
+    window.location.href = "mailto:" + DEST + "?subject=" + sujet + "&body=" + corps;
+  });
+})();
+</script>
+</body>
+</html>
