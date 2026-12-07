@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calliopée – L'histoire se vit à la voix</title>
-<meta name="description" content="Calliopée, l'app iPhone d'histoires audio interactives pour les 5-12 ans : on écoute, on décide à la voix, on relève des défis. Laissez votre e-mail pour être prévenu de la sortie.">
+<meta name="description" content="Calliopée, l'app iPhone d'histoires audio interactives pour les 5-12 ans : on écoute, on décide à la voix, on relève des défis. Bientôt sur l'App Store ; version Android en préparation.">
 <meta name="theme-color" content="#161616">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Calliopée – L'histoire se vit à la voix">
-<meta property="og:description" content="L'app iPhone d'histoires audio interactives pour les 5-12 ans. Laissez votre e-mail pour être prévenu de la sortie.">
+<meta property="og:description" content="L'app iPhone d'histoires audio interactives pour les 5-12 ans. Bientôt sur l'App Store ; version Android en préparation.">
 <meta property="og:image" content="assets/dragon.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -39,11 +39,19 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #6BF0
 .title em{font-style:italic;display:inline-block;margin:-.16em 0 0 -.08em;padding:.16em .1em .14em .08em;background:linear-gradient(90deg,#BDFF00,#6BF04C);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{margin:18px 0 0;max-width:520px;font-size:20px;font-weight:300;line-height:1.5;color:rgba(255,255,255,.68)}
 
-.prevenir{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;max-width:560px}
+.prevenir{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:560px}
 .prevenir input{flex:1 1 240px;min-width:0;min-height:54px;padding:0 20px;border-radius:14px;border:1px solid #3A424D;background:#1d1d1d;color:#fff;font:400 17px Outfit,system-ui,sans-serif}
 .prevenir input::placeholder{color:#8d8d88}
 .go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:14px;cursor:pointer;background:linear-gradient(90deg,#BDFF00,#6BF04C);color:#161616;font:600 17px Outfit,system-ui,sans-serif;transition:filter .2s}
 .go:hover{filter:brightness(1.07)}
+.telecharger{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:30px}
+.telecharger .plateforme{font-size:15px;color:#9a9a95}
+.go[aria-disabled=true]{pointer-events:none;background:#1d1d1d;color:#F3F5F7;border:1px solid #3A424D}
+a.go{text-decoration:none}a.go:hover{color:#161616}
+.go.sec{background:#232A33;color:#F3F5F7;border:1px solid #3A424D}
+.go.sec:hover{filter:none;border-color:#BDFF00}
+.android{flex:1 1 100%;margin:0 0 2px;font-size:15px;color:#9a9a95}
+.android b{color:#fff;font-weight:500}
 .retour{margin:12px 0 0;font-size:15px;color:#9a9a95;min-height:22px}
 
 .points{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:600px}
@@ -126,12 +134,18 @@ footer a:hover{color:#BDFF00}
     <h1 class="title">L’histoire se vit<br><em>à la voix</em></h1>
     <p class="sub">Les enfants écoutent et décident.<br>Dites un mot, l’histoire change de direction.</p>
 
+    <div class="telecharger">
+      <a class="go" id="lien-appstore" href="#" aria-disabled="true">Bientôt sur l’App Store</a>
+      <span class="plateforme">iPhone · gratuit · sans pub ni compte</span>
+    </div>
+
     <form class="prevenir" id="form-prevenir" action="#" novalidate>
+      <p class="android"><b>Sur Android ?</b> Bientôt disponible. Laissez votre e-mail, on vous prévient.</p>
       <label class="sr" for="email">Votre adresse e-mail</label>
-      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Votre e-mail" required>
-      <button class="go" type="submit">Être prévenu</button>
+      <input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="Votre e-mail" required>
+      <button class="go sec" type="submit">Me prévenir</button>
     </form>
-    <p class="retour" id="retour" role="status" aria-live="polite">Application iPhone, bientôt sur l’App Store. Un seul message, le jour de la sortie.</p>
+    <p class="retour" id="retour" role="status" aria-live="polite">Votre e-mail ne sert qu’à vous prévenir de la sortie sur Android. Désinscription en un clic.</p>
 
     <ul class="points">
       <li><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span><b>On décide à la voix</b>Le téléphone reste en poche</span></li>
@@ -230,25 +244,39 @@ footer a:hover{color:#BDFF00}
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) play();
 })();
 
-// ---- E-mail pour être prévenu de la sortie ----
-// Sans service de formulaire, le bouton ouvre l'app Mail avec l'adresse saisie.
-// Pour une collecte automatique : renseigner ENDPOINT (ex. "https://formspree.io/f/xxxx").
+// ---- Lien App Store ----
+// Coller ici l'adresse de la fiche (ex. "https://apps.apple.com/fr/app/calliopee/id1234567890")
+// dès que l'app est publiée : le bouton devient « Télécharger sur l'App Store ».
 (function () {
-  var ENDPOINT = "";
+  var APP_STORE_URL = "";
+  var lien = document.getElementById("lien-appstore");
+  if (!APP_STORE_URL) return;
+  lien.href = APP_STORE_URL;
+  lien.removeAttribute("aria-disabled");
+  lien.textContent = "Télécharger sur l’App Store";
+})();
+
+// ---- E-mail pour la version Android (Brevo) ----
+// Coller ici l'adresse « action » du formulaire Brevo (Contacts > Formulaires > Partager > HTML),
+// de la forme "https://xxxx.sibforms.com/serve/XXXX". Sans elle, le bouton ouvre l'app Mail.
+(function () {
+  var BREVO_ACTION = "";
   var DEST = "emmanuel.soler@gmail.com";
   var form = document.getElementById("form-prevenir"), retour = document.getElementById("retour");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var email = form.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { retour.textContent = "Cette adresse e-mail ne semble pas valide."; form.email.focus(); return; }
-    if (ENDPOINT) {
-      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify({ email: email }) })
-        .then(function (r) { retour.textContent = r.ok ? "Merci ! Vous serez prévenu(e) le jour de la sortie." : "Une erreur est survenue, réessayez plus tard."; if (r.ok) form.reset(); })
+    var email = form.EMAIL.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { retour.textContent = "Cette adresse e-mail ne semble pas valide."; form.EMAIL.focus(); return; }
+    if (BREVO_ACTION) {
+      var data = new FormData();
+      data.append("EMAIL", email); data.append("email_address_check", ""); data.append("locale", "fr");
+      fetch(BREVO_ACTION, { method: "POST", mode: "no-cors", body: data })
+        .then(function () { retour.textContent = "Merci ! Vous serez prévenu(e) dès la sortie sur Android."; form.reset(); })
         .catch(function () { retour.textContent = "Une erreur est survenue, réessayez plus tard."; });
       return;
     }
-    var sujet = encodeURIComponent("Calliopée – prévenez-moi de la sortie");
-    var corps = encodeURIComponent("Bonjour, prévenez-moi de la sortie de Calliopée à cette adresse : " + email);
+    var sujet = encodeURIComponent("Calliopée – prévenez-moi de la sortie sur Android");
+    var corps = encodeURIComponent("Bonjour, prévenez-moi de la sortie de Calliopée sur Android à cette adresse : " + email);
     retour.textContent = "Votre application Mail s’ouvre : il suffit d’envoyer le message.";
     window.location.href = "mailto:" + DEST + "?subject=" + sujet + "&body=" + corps;
   });
