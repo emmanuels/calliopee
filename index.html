@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calliopée – L'histoire se vit à la voix</title>
-<meta name="description" content="Calliopée, l'app iPhone d'histoires audio interactives pour les 5-12 ans : on écoute, on décide à la voix, on relève des défis. Bientôt sur l'App Store ; version Android en préparation.">
+<meta name="description" content="Calliopée, l'app iPhone d'histoires audio interactives pour les 5-12 ans : un dragon, une forêt enchantée, une pirate (bientôt), et des quiz en famille. On écoute, on décide à la voix, on relève des défis. Bientôt sur l'App Store ; version Android en préparation.">
 <meta name="theme-color" content="#161616">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Calliopée – L'histoire se vit à la voix">
 <meta property="og:description" content="L'app iPhone d'histoires audio interactives pour les 5-12 ans. Bientôt sur l'App Store ; version Android en préparation.">
 <meta property="og:url" content="https://calliopee.vercel.app/">
-<meta property="og:image" content="https://calliopee.vercel.app/assets/dragon.jpg">
+<meta property="og:image" content="https://calliopee.vercel.app/assets/foret-lune.jpg">
 <link rel="canonical" href="https://calliopee.vercel.app/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -98,6 +98,10 @@ a.go{text-decoration:none}a.go:hover{color:#161616}a.go.sec:hover{color:#F3F5F7}
 .histoire p{margin:22px 0 0;max-width:560px;font-size:20px;font-weight:300;line-height:1.5;color:rgba(255,255,255,.68)}
 .histoire ul{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px;max-width:560px}
 .histoire li{display:flex;align-items:flex-start;gap:14px;font-size:16.5px;line-height:1.4;color:#F3F5F7}
+.histoire img.carre{aspect-ratio:1/1;object-position:50% 50%}
+.tag{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;background:linear-gradient(90deg,#BDFF00,#6BF04C);color:#161616}
+.tag.bientot{background:transparent;border:1px solid #3A424D;color:#B0B7C1}
+.histoire+.histoire{padding-top:24px}
 .histoire li::before{content:"";flex:0 0 auto;width:9px;height:9px;margin-top:8px;border-radius:50%;background:linear-gradient(90deg,#BDFF00,#6BF04C)}
 
 footer{margin-top:auto;padding-top:12px;padding-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:#8d8d88}
@@ -155,19 +159,19 @@ footer a:hover{color:#BDFF00}
     <ul class="points">
       <li><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span><b>On décide à la voix</b>Le téléphone reste en poche</span></li>
       <li><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M5 4h11l4 3.5L16 11H5zM19 13H9l-4 3 4 3h10z"/></svg></span><span><b>Cinq fins différentes</b>Dont une fin secrète</span></li>
-      <li><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v4M8 21h8"/></svg></span><span><b>Des quiz et des défis</b>Petits, grands ou mélangés</span></li>
+      <li><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v4M8 21h8"/></svg></span><span><b>Et des quiz en plus</b>Petits, grands ou mélangés</span></li>
       <li><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5zM8.5 12l2.5 2.5 4.5-5"/></svg></span><span><b>Sans pub ni compte</b>Aucune donnée collectée</span></li>
     </ul>
   </section>
 
-  <img class="strip" src="assets/dragon.jpg" width="760" height="1140" alt="Un petit prince en armure découvre un dragon rouge endormi sur des coussins">
+  <img class="strip" src="assets/foret-lune.jpg" width="900" height="900" alt="Trois sœurs et un hérisson-luciole regardent une licorne dont la corne brille, sous la pleine lune">
 
   <section class="frame" aria-label="Un aperçu des histoires">
     <div class="pills" id="pills"></div>
     <div class="phone">
       <div class="ecran">
         <span class="ilot" aria-hidden="true"></span>
-        <div class="photo"><img id="ph-img" src="assets/dragon.jpg" alt=""><span aria-hidden="true"></span></div>
+        <div class="photo"><img id="ph-img" src="assets/foret-lune.jpg" alt=""><span aria-hidden="true"></span></div>
         <div class="txt"><strong id="ph-titre"></strong><span id="ph-texte"></span></div>
         <div class="choix" id="ph-choix"></div>
         <div class="pied"><span class="bars" aria-hidden="true"><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.25s"></i><i style="animation-delay:-.7s"></i></span><span id="ph-statut"></span></div>
@@ -178,16 +182,52 @@ footer a:hover{color:#BDFF00}
 </div>
 
 <section class="wrap histoire" id="histoire" aria-labelledby="h-titre">
+  <img class="carre" src="assets/foret-lune.jpg" width="900" height="900" loading="lazy" alt="Trois sœurs et un hérisson-luciole regardent une licorne dont la corne brille, sous la pleine lune">
+  <div class="corps">
+    <span class="tag">Nouvelle histoire</span>
+    <h2 id="h-titre">Les gardiennes de la Forêt-Lune</h2>
+    <p>Trois sœurs, une vieille licorne dont la corne s’éteint, et une forêt qui oublie la nuit. Romane, Anouk et Pia vont rallumer les petites lumières… sans se douter qu’un garçon, une lanterne à la main, les ramasse une à une dans des bocaux. À vous de décider qui écouter.</p>
+    <ul>
+      <li>Environ 40 minutes selon le chemin, épreuves comprises</li>
+      <li>5 fins différentes, dont une secrète</li>
+      <li>Des choix à faire ensemble, à la voix, et une nuit racontée par celui qu’on croyait méchant</li>
+      <li>Douce et lumineuse : aucun cri, rien d’effrayant, même pour les plus petits</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap histoire" aria-labelledby="h-ailes">
   <img src="assets/dragon.jpg" width="760" height="1140" loading="lazy" alt="Un petit prince en armure découvre un dragon rouge endormi sur des coussins">
   <div class="corps">
-    <h2 id="h-titre">Les ailes endormies</h2>
+    <span class="tag">Offerte : offre de lancement</span>
+    <h2 id="h-ailes">Les ailes endormies</h2>
     <p>Un dragon veut seulement dormir. Mais les princes défilent, et Léopold, petit, têtu et gourmand de sablés, n’est que le treizième. Quant au quatorzième, un peu trop parfait pour être honnête… À vous de décider qui suivre.</p>
     <ul>
       <li>Jusqu’à 45 minutes selon le chemin, épreuves comprises</li>
       <li>5 fins différentes, dont une secrète</li>
       <li>Des choix à faire ensemble, à la voix, dont un choix de point de vue</li>
-      <li>Trois niveaux de quiz : petits, grands, mélangés</li>
-      <li>Offerte : c’est l’offre de lancement</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap histoire" aria-labelledby="h-pirate">
+  <img class="carre" src="assets/pirate.jpg" width="760" height="760" loading="lazy" alt="Illustration : la pirate qui avait le mal de mer">
+  <div class="corps">
+    <span class="tag bientot">Bientôt disponible</span>
+    <h2 id="h-pirate">La pirate qui avait le mal de mer</h2>
+    <p>La capitaine la plus redoutée des sept mers devient verte à la première vague. Elle voudrait bien le cacher. Un petit bac des pirates, un espion à qui l’on ne peut dire ni oui ni non, un trésor… et une fin secrète.</p>
+  </div>
+</section>
+
+<section class="wrap histoire" id="quiz" aria-labelledby="h-quiz">
+  <div class="corps">
+    <span class="tag">Aussi dans l’appli</span>
+    <h2 id="h-quiz">Des quiz pour toute la famille</h2>
+    <p>Pas d’histoire en cours ? Lancez un quiz, sans écran et à la voix : l’appli pose la question, on répond à voix haute, et tout le monde joue ensemble.</p>
+    <ul>
+      <li>Trois niveaux : petits, grands, ou mélangés dans la même voiture</li>
+      <li>Plusieurs thèmes, des questions qui changent à chaque partie</li>
+      <li>Des réponses rigolotes en option, et les quiz sont aussi glissés dans les histoires</li>
     </ul>
     <p class="plus"><a class="go sec" href="details.html">Tout savoir sur Calliopée</a></p>
   </div>
@@ -202,8 +242,10 @@ footer a:hover{color:#BDFF00}
 <script>
 // ---- Aperçu animé (téléphone) ----
 (function () {
-  var AILES = "assets/dragon.jpg", PIRATE = "assets/pirate.jpg";
+  var AILES = "assets/dragon.jpg", PIRATE = "assets/pirate.jpg", FORET = "assets/foret-lune.jpg";
   var SCENES = [
+    { label: "Forêt-Lune", img: FORET, pos: "50% 40%", title: "La lampe de Pia", text: "Dans la forêt, la corne de Nacre pâlit. Pia serre sa lampe de poche : mais quand elle brille, les lucioles se cachent.",
+      opts: [["Garder", "la lampe allumée", "Pia garde sa lampe allumée, et la forêt se cache."], ["Éteindre", "laisser les yeux s’habituer", "Pia éteint sa lampe : les lucioles se montrent, une à une."]] },
     { label: "Le prince", img: AILES, pos: "50% 78%", title: "Face au petit prince", text: "Léopold fonce, tombe, et se retrouve dans les coussins de Braise. Que fait le dragon ?",
       opts: [["Feu", "faire peur au prince", "Braise va faire peur au prince."], ["Discuter", "essayer de se parler", "Braise va essayer de lui parler."]] },
     { label: "La griffe", img: AILES, pos: "50% 50%", title: "Au bout de la griffe", text: "Léopold se balance au bout de la griffe, et le ventre de Braise gargouille encore.",
