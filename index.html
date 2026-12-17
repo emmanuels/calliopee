@@ -197,7 +197,7 @@ footer a:hover{color:#BDFF00}
 </section>
 
 <section class="wrap histoire" aria-labelledby="h-ailes">
-  <img src="assets/dragon.jpg" width="760" height="1140" loading="lazy" alt="Un petit prince en armure découvre un dragon rouge endormi sur des coussins">
+  <img class="carre" src="assets/dragon.jpg" width="900" height="900" loading="lazy" alt="Un petit prince en armure s’avance vers un dragon rouge endormi">
   <div class="corps">
     <span class="tag">Offerte : offre de lancement</span>
     <h2 id="h-ailes">Les ailes endormies</h2>
@@ -242,7 +242,7 @@ footer a:hover{color:#BDFF00}
 <script>
 // ---- Aperçu animé (téléphone) ----
 (function () {
-  var AILES = "assets/dragon.jpg", PIRATE = "assets/pirate.jpg", FORET = "assets/foret-lune.jpg";
+  var AILES = "assets/dragon.jpg", PIRATE = "assets/pirate.jpg", CARTE = "assets/carte-choix.jpg", FORET = "assets/foret-lune.jpg";
   var SCENES = [
     { label: "Forêt-Lune", img: FORET, pos: "50% 40%", title: "La lampe de Pia", text: "Dans la forêt, la corne de Nacre pâlit. Pia serre sa lampe de poche : mais quand elle brille, les lucioles se cachent.",
       opts: [["Garder", "la lampe allumée", "Pia garde sa lampe allumée, et la forêt se cache."], ["Éteindre", "laisser les yeux s’habituer", "Pia éteint sa lampe : les lucioles se montrent, une à une."]] },
@@ -250,7 +250,7 @@ footer a:hover{color:#BDFF00}
       opts: [["Feu", "faire peur au prince", "Braise va faire peur au prince."], ["Discuter", "essayer de se parler", "Braise va essayer de lui parler."]] },
     { label: "La griffe", img: AILES, pos: "50% 50%", title: "Au bout de la griffe", text: "Léopold se balance au bout de la griffe, et le ventre de Braise gargouille encore.",
       opts: [["Manger", "avoir enfin la paix", "Braise veut avoir enfin la paix."], ["Libérer", "le reposer par terre", "Braise repose Léopold par terre."]] },
-    { label: "Qui suivre ?", img: AILES, pos: "50% 16%", title: "Capucine a disparu", text: "Le quatorzième prince a enlevé Capucine. Qui suivez-vous ?",
+    { label: "Qui suivre ?", img: CARTE, pos: "50% 50%", title: "Capucine a disparu", text: "Le quatorzième prince a enlevé Capucine. Qui suivez-vous ?",
       opts: [["Capucine", "suivre la princesse", "On suit Capucine, emportée par le prince."], ["Braise", "partir à sa recherche", "On part avec Braise et Léopold à sa recherche."]] },
     { label: "La pirate", img: PIRATE, pos: "50% 40%", title: "La pirate qui avait le mal de mer", text: "La capitaine la plus redoutée des sept mers devient verte à la première vague.", opts: [] }
   ];
