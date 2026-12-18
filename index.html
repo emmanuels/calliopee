@@ -113,7 +113,7 @@ footer a:hover{color:#BDFF00}
   .hero{flex:0 0 auto;flex-direction:column;gap:22px;padding-bottom:8px}
   .frame{display:none}
   .left{flex:0 0 auto}
-  .strip{display:block;width:100%;height:260px;border-radius:22px;object-fit:cover;object-position:50% 66%}
+  .strip{display:block;width:100%;height:320px;border-radius:22px;object-fit:contain;background:#0F1216}
   .sub{margin-top:14px;font-size:17px}
   .points{margin-top:26px;gap:18px 14px}
   .points li{flex-direction:column;align-items:flex-start;gap:8px}
@@ -160,14 +160,14 @@ footer a:hover{color:#BDFF00}
     </ul>
   </section>
 
-  <img class="strip" src="assets/dragon.jpg" width="760" height="1140" alt="Un petit prince en armure découvre un dragon rouge endormi sur des coussins">
+  <img class="strip" src="assets/ecran-accueil.jpg" width="900" height="1950" alt="Écran d'accueil de Calliopée : l'histoire en cours, le bouton Reprendre et la liste des histoires">
 
   <section class="frame" aria-label="Un aperçu des histoires">
     <div class="pills" id="pills"></div>
     <div class="phone">
       <div class="ecran">
         <span class="ilot" aria-hidden="true"></span>
-        <div class="photo"><img id="ph-img" src="assets/dragon.jpg" alt=""><span aria-hidden="true"></span></div>
+        <div class="photo"><img id="ph-img" src="assets/ecran-lecture.jpg" alt=""><span aria-hidden="true"></span></div>
         <div class="txt"><strong id="ph-titre"></strong><span id="ph-texte"></span></div>
         <div class="choix" id="ph-choix"></div>
         <div class="pied"><span class="bars" aria-hidden="true"><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.25s"></i><i style="animation-delay:-.7s"></i></span><span id="ph-statut"></span></div>
@@ -178,7 +178,7 @@ footer a:hover{color:#BDFF00}
 </div>
 
 <section class="wrap histoire" id="histoire" aria-labelledby="h-titre">
-  <img src="assets/dragon.jpg" width="760" height="1140" loading="lazy" alt="Un petit prince en armure découvre un dragon rouge endormi sur des coussins">
+  <img src="assets/ecran-theme.jpg" width="900" height="1950" loading="lazy" alt="Écran du jeu de questions : le choix du thème, avec le nombre de questions gratuites et le prix du quiz complet">
   <div class="corps">
     <h2 id="h-titre">Les ailes endormies</h2>
     <p>Un dragon veut seulement dormir. Mais les princes défilent, et Léopold, petit, têtu et gourmand de sablés, n’est que le treizième. Quant au quatorzième, un peu trop parfait pour être honnête… À vous de décider qui suivre.</p>
@@ -202,7 +202,7 @@ footer a:hover{color:#BDFF00}
 <script>
 // ---- Aperçu animé (téléphone) ----
 (function () {
-  var AILES = "assets/dragon.jpg", PIRATE = "assets/pirate.jpg";
+  var AILES = "assets/ecran-lecture.jpg", PIRATE = "assets/ecran-bientot.jpg";
   var SCENES = [
     { label: "Le prince", img: AILES, pos: "50% 78%", title: "Face au petit prince", text: "Léopold fonce, tombe, et se retrouve dans les coussins de Braise. Que fait le dragon ?",
       opts: [["Feu", "faire peur au prince", "Braise va faire peur au prince."], ["Discuter", "essayer de se parler", "Braise va essayer de lui parler."]] },
