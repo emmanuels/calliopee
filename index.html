@@ -10,7 +10,7 @@
 <meta property="og:title" content="Calliopée – L'histoire se vit à la voix">
 <meta property="og:description" content="L'app iPhone d'histoires audio interactives pour les 5-12 ans. Bientôt sur l'App Store ; version Android en préparation.">
 <meta property="og:url" content="https://calliopee.vercel.app/">
-<meta property="og:image" content="https://calliopee.vercel.app/assets/foret-lune.jpg">
+<meta property="og:image" content="https://calliopee.vercel.app/assets/og-calliopee.jpg">
 <link rel="canonical" href="https://calliopee.vercel.app/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -117,7 +117,7 @@ footer a:hover{color:#BDFF00}
   .hero{flex:0 0 auto;flex-direction:column;gap:22px;padding-bottom:8px}
   .frame{display:none}
   .left{flex:0 0 auto}
-  .strip{display:block;width:100%;height:260px;border-radius:22px;object-fit:cover;object-position:50% 66%}
+  .strip{display:block;width:100%;height:320px;border-radius:22px;object-fit:contain;background:#0F1216}
   .sub{margin-top:14px;font-size:17px}
   .points{margin-top:26px;gap:18px 14px}
   .points li{flex-direction:column;align-items:flex-start;gap:8px}
@@ -146,7 +146,7 @@ footer a:hover{color:#BDFF00}
       <a class="go" id="lien-appstore" href="#" aria-disabled="true">Bientôt sur l’App Store</a>
       <span class="plateforme">iPhone · sans pub ni compte</span>
     </div>
-    <p class="prix"><b>Première histoire offerte</b> (offre de lancement). Les histoires suivantes : 3,99 € chacune, sans abonnement.</p>
+    <p class="prix"><b>La Forêt-Lune est offerte</b> (offre de lancement, sans date de fin). Les ailes endormies et les histoires suivantes : 3,99 € chacune, sans abonnement. Le jeu de questions complet : 4,99 €, après 60 questions offertes.</p>
 
     <form class="prevenir" id="form-prevenir" action="#" novalidate>
       <p class="android"><b>Sur Android ?</b> Bientôt disponible. Laissez votre e-mail, on vous prévient.</p>
@@ -164,14 +164,14 @@ footer a:hover{color:#BDFF00}
     </ul>
   </section>
 
-  <img class="strip" src="assets/foret-lune.jpg" width="900" height="900" alt="Trois sœurs et un hérisson-luciole regardent une licorne dont la corne brille, sous la pleine lune">
+  <img class="strip" src="assets/ecran-accueil.jpg" width="900" height="1950" alt="Écran d'accueil de Calliopée : l'histoire en cours, le bouton Reprendre et la liste des histoires">
 
   <section class="frame" aria-label="Un aperçu des histoires">
     <div class="pills" id="pills"></div>
     <div class="phone">
       <div class="ecran">
         <span class="ilot" aria-hidden="true"></span>
-        <div class="photo"><img id="ph-img" src="assets/foret-lune.jpg" alt=""><span aria-hidden="true"></span></div>
+        <div class="photo"><img id="ph-img" src="assets/ecran-lecture.jpg" alt=""><span aria-hidden="true"></span></div>
         <div class="txt"><strong id="ph-titre"></strong><span id="ph-texte"></span></div>
         <div class="choix" id="ph-choix"></div>
         <div class="pied"><span class="bars" aria-hidden="true"><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.25s"></i><i style="animation-delay:-.7s"></i></span><span id="ph-statut"></span></div>
@@ -184,7 +184,7 @@ footer a:hover{color:#BDFF00}
 <section class="wrap histoire" id="histoire" aria-labelledby="h-titre">
   <img class="carre" src="assets/foret-lune.jpg" width="900" height="900" loading="lazy" alt="Trois sœurs et un hérisson-luciole regardent une licorne dont la corne brille, sous la pleine lune">
   <div class="corps">
-    <span class="tag">Nouvelle histoire · 3,99 €</span>
+    <span class="tag">Offerte : offre de lancement</span>
     <h2 id="h-titre">Les gardiennes de la Forêt-Lune</h2>
     <p>Trois sœurs, une vieille licorne dont la corne s’éteint, et une forêt qui oublie la nuit. Jeanne, Anouk et Pia vont rallumer les petites lumières… sans se douter qu’un garçon, une lanterne à la main, les ramasse une à une dans des bocaux. À vous de décider qui écouter.</p>
     <ul>
@@ -199,7 +199,7 @@ footer a:hover{color:#BDFF00}
 <section class="wrap histoire" aria-labelledby="h-ailes">
   <img class="carre" src="assets/dragon.jpg" width="900" height="900" loading="lazy" alt="Un petit prince en armure s’avance vers un dragon rouge endormi">
   <div class="corps">
-    <span class="tag">Offerte : offre de lancement</span>
+    <span class="tag">Achat unique · 3,99 €</span>
     <h2 id="h-ailes">Les ailes endormies</h2>
     <p>Un dragon veut seulement dormir. Mais les princes défilent, et Léopold, petit, têtu et gourmand de sablés, n’est que le treizième. Quant au quatorzième, un peu trop parfait pour être honnête… À vous de décider qui suivre.</p>
     <ul>
@@ -211,7 +211,7 @@ footer a:hover{color:#BDFF00}
 </section>
 
 <section class="wrap histoire" aria-labelledby="h-pirate">
-  <img class="carre" src="assets/pirate.jpg" width="760" height="760" loading="lazy" alt="Illustration : la pirate qui avait le mal de mer">
+  <img class="carre" src="assets/ecran-bientot.jpg" width="900" height="1950" loading="lazy" alt="Fiche « Bientôt » de la pirate qui avait le mal de mer, dans l'app">
   <div class="corps">
     <span class="tag bientot">Bientôt disponible</span>
     <h2 id="h-pirate">La pirate qui avait le mal de mer</h2>
@@ -242,7 +242,7 @@ footer a:hover{color:#BDFF00}
 <script>
 // ---- Aperçu animé (téléphone) ----
 (function () {
-  var AILES = "assets/dragon.jpg", PIRATE = "assets/pirate.jpg", CARTE = "assets/carte-choix.jpg", FORET = "assets/foret-lune.jpg";
+  var AILES = "assets/ecran-lecture.jpg", PIRATE = "assets/ecran-bientot.jpg", CARTE = "assets/ecran-lecture.jpg", FORET = "assets/ecran-accueil.jpg";
   var SCENES = [
     { label: "Forêt-Lune", img: FORET, pos: "50% 40%", title: "La lampe de Pia", text: "Dans la forêt, la corne de Nacre pâlit. Pia serre sa lampe de poche : mais quand elle brille, les lucioles se cachent.",
       opts: [["Garder", "la lampe allumée", "Pia garde sa lampe allumée, et la forêt se cache."], ["Éteindre", "laisser les yeux s’habituer", "Pia éteint sa lampe : les lucioles se montrent, une à une."]] },
