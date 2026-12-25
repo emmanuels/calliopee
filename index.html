@@ -300,7 +300,11 @@ footer a:hover{color:#BDFF00}
   var APP_STORE_URL = "";
   var lien = document.getElementById("lien-appstore");
   if (!APP_STORE_URL) return;
-  lien.href = APP_STORE_URL;
+  // Campagne : l'angle de l'annonce (utm_content) est transmis à l'App Store dans « ct »,
+  // pour le retrouver dans App Analytics (App Store Connect). Aucun cookie.
+  var angle = (new URLSearchParams(location.search).get("utm_content") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
+  var sep = APP_STORE_URL.indexOf("?") < 0 ? "?" : "&";
+  lien.href = APP_STORE_URL + (angle ? sep + "ct=" + angle : "");
   lien.removeAttribute("aria-disabled");
   lien.textContent = "Télécharger sur l’App Store";
 })();
@@ -331,5 +335,7 @@ footer a:hover{color:#BDFF00}
   });
 })();
 </script>
+<!-- Mesure d'audience sans cookie (Vercel Web Analytics) : sans effet tant qu'elle n'est pas activée dans Vercel. -->
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
