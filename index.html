@@ -126,6 +126,44 @@ footer a:hover{color:#BDFF00}
 }
 @media (max-height:895px){.phone{zoom:.92}}@media (max-height:839px){.phone{zoom:.84}}@media (max-height:783px){.phone{zoom:.76}}@media (max-height:727px){.phone{zoom:.68}}@media (max-height:670px){.phone{zoom:.6}}
 @media (prefers-reduced-motion:reduce){.dit,.puis,.bars i{animation:none}}
+
+.moities{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:8px;min-height:0}
+.moitie{justify-content:flex-start;position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:#1d1d1d;border:1px solid #2c323a}
+.moitie>img{flex:0 0 auto;height:clamp(150px,24vh,250px);width:100%;object-fit:cover;object-position:50% 38%;display:block}
+.moitie .corps{flex:0 0 auto;padding:22px 28px 26px;background:linear-gradient(rgba(29,29,29,0),#1d1d1d 22%)}
+.moitie .tag{margin:0 0 10px}
+.moitie h1,.moitie h2{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(32px,3.6vw,50px);line-height:1;letter-spacing:-.03em;margin:0}
+.moitie p{margin:12px 0 0;font-size:17.5px;font-weight:300;line-height:1.45;color:rgba(255,255,255,.72);max-width:540px}
+.moitie .detail{margin:12px 0 0;font-size:14.5px;color:#9a9a95}
+.moitie .detail b{color:#BDFF00;font-weight:500}
+.plus-ligne{margin:22px auto 0;text-align:center}
+.plus-ligne .go{min-height:44px;font-size:15.5px}
+.bandeau{display:grid;grid-template-columns:1fr 1.6fr;gap:20px;align-items:start;padding-top:14px;padding-bottom:4px}
+.bandeau .b-ios{padding-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px;color:#9a9a95}
+.bandeau .b-ios b{color:#fff;font-weight:500}
+.bandeau .prevenir{margin:0;max-width:none}
+.bandeau .android{font-size:15px;color:#D8DBDF;margin:0 0 4px}
+.bandeau .retour{flex:1 1 100%;margin:0;min-height:0;font-size:13px}
+.bandeau .prevenir input{min-height:46px}.bandeau .go{min-height:46px}
+@media (max-width:960px){.bandeau{grid-template-columns:1fr}}
+.descendre{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 14px;text-align:center;color:#D8DBDF;text-decoration:none;font-size:15.5px}
+.descendre svg{animation:rebond 1.6s ease-in-out infinite}
+@keyframes rebond{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.bas{padding-top:64px;padding-bottom:32px;max-width:860px}
+.bas h2{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(34px,4vw,52px);line-height:1;letter-spacing:-.03em;margin:0}
+.bas p{margin:18px 0 0;font-size:19px;font-weight:300;line-height:1.5;color:rgba(255,255,255,.7)}
+.bas .go{margin-top:24px}
+.bientot-ligne{margin:30px 0 0;font-size:15.5px;color:#9a9a95}
+.bientot-ligne b{color:#fff;font-weight:500}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-left:auto}
+.cta .plateforme{font-size:14px;color:#9a9a95}
+.head{flex-wrap:wrap}
+@media (max-width:960px){
+  .moities{grid-template-columns:1fr;gap:16px}
+  .moitie>img{flex:0 0 auto;height:220px}
+  .moitie .corps{padding:16px 20px 22px}
+  .cta{margin-left:0;width:100%}
+}
 </style>
 </head>
 <body>
@@ -137,124 +175,52 @@ footer a:hover{color:#BDFF00}
   <span>Calliopée</span>
 </header>
 
-<main class="wrap hero">
-  <section class="left">
-    <h1 class="title">L’histoire se vit<br><em>à la voix</em></h1>
-    <p class="sub">Les enfants écoutent et décident.<br>Dites un mot, l’histoire change de direction.</p>
-
-    <div class="telecharger">
-      <a class="go" id="lien-appstore" href="#" aria-disabled="true">Bientôt sur l’App Store</a>
-      <span class="plateforme">iPhone · sans pub ni compte</span>
+<main class="wrap moities">
+  <section class="moitie" aria-labelledby="h-inter">
+    <img src="assets/foret-lune.jpg" width="900" height="900" alt="Trois sœurs et un hérisson-luciole regardent une licorne dont la corne brille, sous la pleine lune">
+    <div class="corps">
+      <span class="tag">Histoires interactives</span>
+      <h1 id="h-inter">L’histoire se vit à la voix</h1>
+      <p>Les enfants écoutent et décident : dites un mot, l’histoire change de direction. Plusieurs fins, dont une secrète.</p>
+      <p class="detail"><b>La Forêt-Lune offerte</b> · Les ailes endormies et les suivantes : 3,99 €</p>
     </div>
-    <p class="prix"><b>La Forêt-Lune est offerte</b> (offre de lancement, sans date de fin). Les ailes endormies et les histoires suivantes : 3,99 € chacune, sans abonnement. Les histoires-énigmes arrivent bientôt : une offerte, puis un pack à 3,99 €. Le jeu de questions complet : 4,99 €, après 60 questions offertes.</p>
-
-    <form class="prevenir" id="form-prevenir" action="#" novalidate>
-      <p class="android"><b>Sur Android ?</b> Bientôt disponible. Laissez votre e-mail, on vous prévient.</p>
-      <label class="sr" for="email">Votre adresse e-mail</label>
-      <input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="Votre e-mail" required>
-      <button class="go sec" type="submit">Me prévenir</button>
-    </form>
-    <p class="retour" id="retour" role="status" aria-live="polite">Votre e-mail ne sert qu’à vous prévenir de la sortie sur Android. Désinscription en un clic.</p>
-
-    <ul class="points">
-      <li><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span><b>On décide à la voix</b>Le téléphone reste en poche</span></li>
-      <li><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M5 4h11l4 3.5L16 11H5zM19 13H9l-4 3 4 3h10z"/></svg></span><span><b>Cinq fins différentes</b>Dont une fin secrète</span></li>
-      <li><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v4M8 21h8"/></svg></span><span><b>Et des quiz en plus</b>Petits, grands ou mélangés</span></li>
-      <li><span class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5zM8.5 12l2.5 2.5 4.5-5"/></svg></span><span><b>Sans pub ni compte</b>Aucune donnée collectée</span></li>
-    </ul>
   </section>
-
-  <img class="strip" src="assets/ecran-accueil.jpg" width="900" height="1950" alt="Écran d'accueil de Calliopée : l'histoire en cours, le bouton Reprendre et la liste des histoires">
-
-  <section class="frame" aria-label="Un aperçu des histoires">
-    <div class="pills" id="pills"></div>
-    <div class="phone">
-      <div class="ecran">
-        <span class="ilot" aria-hidden="true"></span>
-        <div class="photo"><img id="ph-img" src="assets/ecran-lecture.jpg" alt=""><span aria-hidden="true"></span></div>
-        <div class="txt"><strong id="ph-titre"></strong><span id="ph-texte"></span></div>
-        <div class="choix" id="ph-choix"></div>
-        <div class="pied"><span class="bars" aria-hidden="true"><i style="animation-delay:-.1s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.25s"></i><i style="animation-delay:-.7s"></i></span><span id="ph-statut"></span></div>
-      </div>
+  <section class="moitie" aria-labelledby="h-enig">
+    <img src="assets/pas-du-grenier.jpg" width="900" height="900" alt="Un hérisson à la lanterne et une mésange explorent un grenier la nuit, entre les malles">
+    <div class="corps">
+      <span class="tag">Histoires-énigmes</span>
+      <h2 id="h-enig">Qui a fait ça ? À vous d’enquêter</h2>
+      <p>On écoute les témoins, on recoupe les indices, on accuse le bon. En 5-7 ou 7-9 ans, en français.</p>
+      <p class="detail"><b>Une enquête offerte</b> · Le pack d’enquêtes : 3,99 € · Bientôt</p>
     </div>
   </section>
 </main>
+
+<section class="wrap bandeau" aria-label="Télécharger et version Android">
+  <div class="b-ios">
+    <b>iPhone</b>
+    <span>Sans pub ni compte.</span>
+    <a class="go" id="lien-appstore" href="#" aria-disabled="true">Bientôt sur l’App Store</a>
+  </div>
+  <form class="prevenir" id="form-prevenir" action="#" novalidate>
+    <p class="android"><b>Android : bientôt disponible.</b> L’appli arrive aussi sur Android. Laissez votre e-mail, on vous prévient de la sortie, une seule fois.</p>
+    <label class="sr" for="email">Votre adresse e-mail</label>
+    <input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="Votre e-mail" required>
+    <button class="go sec" type="submit">Me prévenir</button>
+    <p class="retour" id="retour" role="status" aria-live="polite">Votre e-mail ne sert qu’à cela. Désinscription en un clic.</p>
+  </form>
+</section>
+
+<p class="wrap plus-ligne"><a class="go sec" href="histoires.html">En savoir plus sur les histoires</a></p>
+<a class="wrap descendre" href="#quiz">Et aussi des quiz pour toute la famille, plus bas
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </div>
 
-<section class="wrap histoire" id="histoire" aria-labelledby="h-titre">
-  <img class="carre" src="assets/foret-lune.jpg" width="900" height="900" loading="lazy" alt="Trois sœurs et un hérisson-luciole regardent une licorne dont la corne brille, sous la pleine lune">
-  <div class="corps">
-    <span class="tag">Offerte : offre de lancement</span>
-    <h2 id="h-titre">Les gardiennes de la Forêt-Lune</h2>
-    <p>Trois sœurs, une vieille licorne dont la corne s’éteint, et une forêt qui oublie la nuit. Jeanne, Anouk et Pia vont rallumer les petites lumières… sans se douter qu’un garçon, une lanterne à la main, les ramasse une à une dans des bocaux. À vous de décider qui écouter.</p>
-    <ul>
-      <li>Environ 40 minutes selon le chemin, épreuves comprises</li>
-      <li>5 fins différentes, dont une secrète</li>
-      <li>Des choix à faire ensemble, à la voix, et une nuit racontée par celui qu’on croyait méchant</li>
-      <li>Douce et lumineuse : aucun cri, rien d’effrayant, même pour les plus petits</li>
-    </ul>
-  </div>
-</section>
-
-<section class="wrap histoire" aria-labelledby="h-ailes">
-  <img class="carre" src="assets/dragon.jpg" width="900" height="900" loading="lazy" alt="Un petit prince en armure s’avance vers un dragon rouge endormi">
-  <div class="corps">
-    <span class="tag">Achat unique · 3,99 €</span>
-    <h2 id="h-ailes">Les ailes endormies</h2>
-    <p>Un dragon veut seulement dormir. Mais les princes défilent, et Léopold, petit, têtu et gourmand de sablés, n’est que le treizième. Quant au quatorzième, un peu trop parfait pour être honnête… À vous de décider qui suivre.</p>
-    <ul>
-      <li>Jusqu’à 45 minutes selon le chemin, épreuves comprises</li>
-      <li>5 fins différentes, dont une secrète</li>
-      <li>Des choix à faire ensemble, à la voix, dont un choix de point de vue</li>
-    </ul>
-  </div>
-</section>
-
-<section class="wrap histoire" id="enigmes" aria-labelledby="h-enigmes">
-  <img class="carre" src="assets/pas-du-grenier.jpg" width="900" height="900" loading="lazy" alt="Un hérisson à la lanterne et une mésange explorent un grenier la nuit, entre les malles">
-  <div class="corps">
-    <span class="tag">Nouveau : les histoires-énigmes</span>
-    <h2 id="h-enigmes">Qui a fait ça ? À vous de mener l’enquête</h2>
-    <p>Des petits mystères à résoudre à l’oreille, au fil de témoignages : une nuit mouvementée dans un grenier, des cloches qui ont cessé de sonner… Chacun raconte sa version, certains cachent quelque chose. À la fin, il faut accuser le bon.</p>
-    <ul>
-      <li>On écoute les témoins, on réécoute autant qu’on veut, et on recoupe les indices</li>
-      <li>Le choix de la difficulté au début : 5-7 ans (plus guidée) ou 7-9 ans (moins d’indices, plus de réflexion)</li>
-      <li><span>Une enquête offerte, <b>Les pas du grenier</b>, puis un pack d’enquêtes à 3,99 € (achat unique), avec <b>La nuit des cloches</b></span></li>
-      <li>En français pour le moment. Prévues dans une prochaine version de l’appli</li>
-    </ul>
-  </div>
-</section>
-
-<section class="wrap histoire" aria-labelledby="h-cloches">
-  <img class="carre" src="assets/nuit-des-cloches.jpg" width="900" height="900" loading="lazy" alt="Un hérisson à la lanterne au pied du clocher du village, sous la pleine lune">
-  <div class="corps">
-    <span class="tag">Pack d’enquêtes · 3,99 €</span>
-    <h2 id="h-cloches">La nuit des cloches</h2>
-    <p>Une nuit, les cloches se sont tues. Chaque témoin a entendu ou vu quelque chose, et tous ne disent pas tout. À vous de recouper les récits pour démasquer le coupable.</p>
-  </div>
-</section>
-
-<section class="wrap histoire" aria-labelledby="h-pirate">
-  <img class="carre" src="assets/ecran-bientot.jpg" width="900" height="1950" loading="lazy" alt="Fiche « Bientôt » de la pirate qui avait le mal de mer, dans l'app">
-  <div class="corps">
-    <span class="tag bientot">Bientôt disponible</span>
-    <h2 id="h-pirate">La pirate qui avait le mal de mer</h2>
-    <p>La capitaine la plus redoutée des sept mers devient verte à la première vague. Elle voudrait bien le cacher. Un petit bac des pirates, un espion à qui l’on ne peut dire ni oui ni non, un trésor… et une fin secrète.</p>
-  </div>
-</section>
-
-<section class="wrap histoire" id="quiz" aria-labelledby="h-quiz">
-  <div class="corps">
-    <span class="tag">Aussi dans l’appli</span>
-    <h2 id="h-quiz">Des quiz pour toute la famille</h2>
-    <p>Pas d’histoire en cours ? Lancez un quiz, sans écran et à la voix : l’appli pose la question, on répond à voix haute, et tout le monde joue ensemble.</p>
-    <ul>
-      <li>Trois niveaux : petits, grands, ou mélangés, pour jouer tous ensemble en voiture, à la maison ou en vacances</li>
-      <li>Plusieurs thèmes, des questions qui changent à chaque partie</li>
-      <li>Des réponses rigolotes en option, et les quiz sont aussi glissés dans les histoires</li>
-    </ul>
-    <p class="plus"><a class="go sec" href="details.html">Tout savoir sur Calliopée</a></p>
-  </div>
+<section class="wrap bas" id="quiz" aria-labelledby="h-quiz">
+  <h2 id="h-quiz">Des quiz pour toute la famille</h2>
+  <p>Sans écran et à la voix : l’appli pose la question, on répond à voix haute, et tout le monde joue ensemble. Trois niveaux (petits, grands, mélangés), plusieurs thèmes, 60 questions offertes ; le jeu complet est à 4,99 €. Des quiz sont aussi glissés dans les histoires.</p>
+  <p class="bientot-ligne"><b>Bientôt :</b> La pirate qui avait le mal de mer.</p>
+  <a class="go sec" href="details.html">Tout savoir sur Calliopée</a>
 </section>
 
 <footer class="wrap">
@@ -264,73 +230,22 @@ footer a:hover{color:#BDFF00}
 </div>
 
 <script>
-// ---- Aperçu animé (téléphone) ----
-(function () {
-  var AILES = "assets/ecran-lecture.jpg", PIRATE = "assets/ecran-bientot.jpg", CARTE = "assets/ecran-lecture.jpg", FORET = "assets/ecran-accueil.jpg";
-  var SCENES = [
-    { label: "Forêt-Lune", img: FORET, pos: "50% 40%", title: "La lampe de Pia", text: "Dans la forêt, la corne de Nacre pâlit. Pia serre sa lampe de poche : mais quand elle brille, les lucioles se cachent.",
-      opts: [["Garder", "la lampe allumée", "Pia garde sa lampe allumée, et la forêt se cache."], ["Éteindre", "laisser les yeux s’habituer", "Pia éteint sa lampe : les lucioles se montrent, une à une."]] },
-    { label: "Le prince", img: AILES, pos: "50% 78%", title: "Face au petit prince", text: "Léopold fonce, tombe, et se retrouve dans les coussins de Braise. Que fait le dragon ?",
-      opts: [["Feu", "faire peur au prince", "Braise va faire peur au prince."], ["Discuter", "essayer de se parler", "Braise va essayer de lui parler."]] },
-    { label: "La griffe", img: AILES, pos: "50% 50%", title: "Au bout de la griffe", text: "Léopold se balance au bout de la griffe, et le ventre de Braise gargouille encore.",
-      opts: [["Manger", "avoir enfin la paix", "Braise veut avoir enfin la paix."], ["Libérer", "le reposer par terre", "Braise repose Léopold par terre."]] },
-    { label: "Qui suivre ?", img: CARTE, pos: "50% 50%", title: "Capucine a disparu", text: "Le quatorzième prince a enlevé Capucine. Qui suivez-vous ?",
-      opts: [["Capucine", "suivre la princesse", "On suit Capucine, emportée par le prince."], ["Braise", "partir à sa recherche", "On part avec Braise et Léopold à sa recherche."]] },
-    { label: "La pirate", img: PIRATE, pos: "50% 40%", title: "La pirate qui avait le mal de mer", text: "La capitaine la plus redoutée des sept mers devient verte à la première vague.", opts: [] }
-  ];
-  var i = 0, c = -1, t = null;
-  var $ = function (id) { return document.getElementById(id); };
-  var pills = $("pills"), img = $("ph-img"), titre = $("ph-titre"), texte = $("ph-texte"), choix = $("ph-choix"), statut = $("ph-statut");
-
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
-
-  function render() {
-    var s = SCENES[i], o = s.opts[c];
-    pills.textContent = "";
-    SCENES.forEach(function (x, k) {
-      var b = el("button", "", x.label); b.type = "button"; b.setAttribute("aria-pressed", k === i);
-      b.onclick = function () { stop(); i = k; c = -1; render(); };
-      pills.appendChild(b);
-    });
-    img.src = s.img; img.style.objectPosition = s.pos;
-    titre.textContent = s.title; texte.textContent = s.text;
-    choix.textContent = "";
-    s.opts.forEach(function (x, k) {
-      var b = el("button", "opt"); b.type = "button"; b.setAttribute("aria-pressed", k === c);
-      b.appendChild(el("b", "", x[0])); b.appendChild(el("span", "", x[1]));
-      b.onclick = function () { stop(); c = k; render(); };
-      choix.appendChild(b);
-    });
-    if (o) { choix.appendChild(el("span", "dit", "« " + o[0] + " ! »")); choix.appendChild(el("span", "puis", o[2])); }
-    if (!s.opts.length) choix.appendChild(el("span", "bientot", "Bientôt"));
-    statut.textContent = !s.opts.length ? "Une nouvelle histoire arrive" : o ? "L’histoire continue" : "Dites votre choix…";
-  }
-  function stop() { clearTimeout(t); }
-  function next() { clearTimeout(t); t = setTimeout(function () { i = (i + 1) % SCENES.length; c = -1; render(); play(); }, 4200); }
-  function play() {
-    clearTimeout(t);
-    var n = SCENES[i].opts.length;
-    if (n && c < 0) t = setTimeout(function () { c = i % n; render(); next(); }, 3200);
-    else next();
-  }
-  render();
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) play();
-})();
-
 // ---- Lien App Store ----
 // Coller ici l'adresse de la fiche (ex. "https://apps.apple.com/fr/app/calliopee/id1234567890")
 // dès que l'app est publiée : le bouton devient « Télécharger sur l'App Store ».
 (function () {
   var APP_STORE_URL = "";
-  var lien = document.getElementById("lien-appstore");
+  var lien = document.getElementById("lien-appstore"), lien2 = lien;
   if (!APP_STORE_URL) return;
   // Campagne : l'angle de l'annonce (utm_content) est transmis à l'App Store dans « ct »,
   // pour le retrouver dans App Analytics (App Store Connect). Aucun cookie.
   var angle = (new URLSearchParams(location.search).get("utm_content") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
   var sep = APP_STORE_URL.indexOf("?") < 0 ? "?" : "&";
-  lien.href = APP_STORE_URL + (angle ? sep + "ct=" + angle : "");
-  lien.removeAttribute("aria-disabled");
-  lien.textContent = "Télécharger sur l’App Store";
+  [lien, lien2].forEach(function (l) {
+    l.href = APP_STORE_URL + (angle ? sep + "ct=" + angle : "");
+    l.removeAttribute("aria-disabled");
+    l.textContent = "Télécharger sur l’App Store";
+  });
 })();
 
 // ---- E-mail pour la version Android (Brevo) ----
