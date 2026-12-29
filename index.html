@@ -127,17 +127,25 @@ footer a:hover{color:#BDFF00}
 @media (max-height:895px){.phone{zoom:.92}}@media (max-height:839px){.phone{zoom:.84}}@media (max-height:783px){.phone{zoom:.76}}@media (max-height:727px){.phone{zoom:.68}}@media (max-height:670px){.phone{zoom:.6}}
 @media (prefers-reduced-motion:reduce){.dit,.puis,.bars i{animation:none}}
 
-.moities{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:8px;min-height:0}
-.moitie{position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:#1d1d1d;border:1px solid #2c323a}
-.moitie>img{flex:1 1 0;min-height:0;width:100%;object-fit:cover;object-position:50% 40%;display:block}
+.moities{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:8px;min-height:0}
+.moitie{justify-content:flex-start;position:relative;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:#1d1d1d;border:1px solid #2c323a}
+.moitie>img{flex:0 0 auto;height:clamp(150px,24vh,250px);width:100%;object-fit:cover;object-position:50% 38%;display:block}
 .moitie .corps{flex:0 0 auto;padding:22px 28px 26px;background:linear-gradient(rgba(29,29,29,0),#1d1d1d 22%)}
 .moitie .tag{margin:0 0 10px}
 .moitie h1,.moitie h2{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(32px,3.6vw,50px);line-height:1;letter-spacing:-.03em;margin:0}
 .moitie p{margin:12px 0 0;font-size:17.5px;font-weight:300;line-height:1.45;color:rgba(255,255,255,.72);max-width:540px}
 .moitie .detail{margin:12px 0 0;font-size:14.5px;color:#9a9a95}
 .moitie .detail b{color:#BDFF00;font-weight:500}
-.plus-ligne{margin:6px auto 0;text-align:center}
+.plus-ligne{margin:22px auto 0;text-align:center}
 .plus-ligne .go{min-height:44px;font-size:15.5px}
+.bandeau{display:grid;grid-template-columns:1fr 1.6fr;gap:20px;align-items:start;padding-top:14px;padding-bottom:4px}
+.bandeau .b-ios{padding-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px;color:#9a9a95}
+.bandeau .b-ios b{color:#fff;font-weight:500}
+.bandeau .prevenir{margin:0;max-width:none}
+.bandeau .android{font-size:15px;color:#D8DBDF;margin:0 0 4px}
+.bandeau .retour{flex:1 1 100%;margin:0;min-height:0;font-size:13px}
+.bandeau .prevenir input{min-height:46px}.bandeau .go{min-height:46px}
+@media (max-width:960px){.bandeau{grid-template-columns:1fr}}
 .descendre{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 14px;text-align:center;color:#D8DBDF;text-decoration:none;font-size:15.5px}
 .descendre svg{animation:rebond 1.6s ease-in-out infinite}
 @keyframes rebond{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
@@ -165,10 +173,6 @@ footer a:hover{color:#BDFF00}
 <header class="wrap head">
   <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="cg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#BDFF00"/><stop offset="1" stop-color="#6BF04C"/></linearGradient></defs><rect width="100" height="100" fill="url(#cg)"/><rect x="47" y="16" width="6" height="66.5" rx="3" fill="#0F1216"/><path d="M29.5 24.5H64.5L75 37 64.5 49.5H29.5a2 2 0 0 1-2-2v-21a2 2 0 0 1 2-2z" fill="#0F1216"/><path d="M40 30.5v13.4a.8.8 0 0 0 1.2.7l12.4-6.7a.8.8 0 0 0 0-1.4l-12.4-6.7a.8.8 0 0 0-1.2.7z" fill="#A3FA1C"/><path d="M69.8 51H38.8L29.5 60.9l9.3 9.9h31a2 2 0 0 0 2-2V53a2 2 0 0 0-2-2z" fill="#55801F"/></svg>
   <span>Calliopée</span>
-  <div class="cta">
-    <span class="plateforme">iPhone · sans pub ni compte</span>
-    <a class="go" id="lien-appstore" href="#" aria-disabled="true">Bientôt sur l’App Store</a>
-  </div>
 </header>
 
 <main class="wrap moities">
@@ -192,6 +196,21 @@ footer a:hover{color:#BDFF00}
   </section>
 </main>
 
+<section class="wrap bandeau" aria-label="Télécharger et version Android">
+  <div class="b-ios">
+    <b>iPhone</b>
+    <span>Sans pub ni compte.</span>
+    <a class="go" id="lien-appstore" href="#" aria-disabled="true">Bientôt sur l’App Store</a>
+  </div>
+  <form class="prevenir" id="form-prevenir" action="#" novalidate>
+    <p class="android"><b>Android : bientôt disponible.</b> L’appli arrive aussi sur Android. Laissez votre e-mail, on vous prévient de la sortie, une seule fois.</p>
+    <label class="sr" for="email">Votre adresse e-mail</label>
+    <input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="Votre e-mail" required>
+    <button class="go sec" type="submit">Me prévenir</button>
+    <p class="retour" id="retour" role="status" aria-live="polite">Votre e-mail ne sert qu’à cela. Désinscription en un clic.</p>
+  </form>
+</section>
+
 <p class="wrap plus-ligne"><a class="go sec" href="histoires.html">En savoir plus sur les histoires</a></p>
 <a class="wrap descendre" href="#quiz">Et aussi des quiz pour toute la famille, plus bas
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
@@ -202,16 +221,6 @@ footer a:hover{color:#BDFF00}
   <p>Sans écran et à la voix : l’appli pose la question, on répond à voix haute, et tout le monde joue ensemble. Trois niveaux (petits, grands, mélangés), plusieurs thèmes, 60 questions offertes ; le jeu complet est à 4,99 €. Des quiz sont aussi glissés dans les histoires.</p>
   <p class="bientot-ligne"><b>Bientôt :</b> La pirate qui avait le mal de mer.</p>
   <a class="go sec" href="details.html">Tout savoir sur Calliopée</a>
-</section>
-
-<section class="wrap bas" aria-labelledby="h-android">
-  <form class="prevenir" id="form-prevenir" action="#" novalidate>
-    <p class="android" id="h-android"><b>Sur Android ?</b> Bientôt disponible. Laissez votre e-mail, on vous prévient.</p>
-    <label class="sr" for="email">Votre adresse e-mail</label>
-    <input id="email" name="EMAIL" type="email" inputmode="email" autocomplete="email" placeholder="Votre e-mail" required>
-    <button class="go sec" type="submit">Me prévenir</button>
-  </form>
-  <p class="retour" id="retour" role="status" aria-live="polite">Votre e-mail ne sert qu’à vous prévenir de la sortie sur Android. Désinscription en un clic.</p>
 </section>
 
 <footer class="wrap">
@@ -226,15 +235,17 @@ footer a:hover{color:#BDFF00}
 // dès que l'app est publiée : le bouton devient « Télécharger sur l'App Store ».
 (function () {
   var APP_STORE_URL = "";
-  var lien = document.getElementById("lien-appstore");
+  var lien = document.getElementById("lien-appstore"), lien2 = lien;
   if (!APP_STORE_URL) return;
   // Campagne : l'angle de l'annonce (utm_content) est transmis à l'App Store dans « ct »,
   // pour le retrouver dans App Analytics (App Store Connect). Aucun cookie.
   var angle = (new URLSearchParams(location.search).get("utm_content") || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40);
   var sep = APP_STORE_URL.indexOf("?") < 0 ? "?" : "&";
-  lien.href = APP_STORE_URL + (angle ? sep + "ct=" + angle : "");
-  lien.removeAttribute("aria-disabled");
-  lien.textContent = "Télécharger sur l’App Store";
+  [lien, lien2].forEach(function (l) {
+    l.href = APP_STORE_URL + (angle ? sep + "ct=" + angle : "");
+    l.removeAttribute("aria-disabled");
+    l.textContent = "Télécharger sur l’App Store";
+  });
 })();
 
 // ---- E-mail pour la version Android (Brevo) ----
